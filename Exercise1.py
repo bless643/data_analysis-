@@ -36,19 +36,106 @@ df_dirty["Name"] = df_dirty["Name"].str.strip()
 
 
 # drop duplicates
-#dropping rows 
 df_dirty = df_dirty.drop_duplicates()
 #print(df_dirty)
-
+# if a method argument(drop_duplicate) is not saved in a variable and is printed, it will display the effect of the method 
+#but will never be saved for future use 
 
 # handle missing values 
 #fillna and dropna 
 
-df_dirty["Salary"] = df_dirty["Salary"].fillna(df_dirty["Salary"].mean())
+df_dirty = df_dirty.fillna({"Salary": df_dirty["Salary"].mean(), "Name": "unknown", "Age": df_dirty["Age"].median()})
 print(df_dirty)
+
+#df_dirty["Salary"] = df_dirty["Salary"].fillna(df_dirty["Salary"].mean())
+#print(df_dirty)
 
 #for salary it is mean 
 # for age it is median 
 
-df_dirty["Age"] = df_dirty["Age"].fillna(df_dirty["Age"].median())
-print(df_dirty)
+#df_dirty["Age"] = df_dirty["Age"].fillna(df_dirty["Age"].median())
+#print(df_dirty)
+
+# drop any rows that have no value 
+#df_dirty = df_dirty.dropna()
+#print(df_dirty)
+
+# change data types 
+
+#df_dirty["Age"] = df_dirty["Age"].astype(float)
+#print(df_dirty)
+
+
+
+clean_data = df_dirty
+#so any data that is unrealistic will be dropped 
+clean_data = clean_data[(clean_data["Age"] > 0) & (clean_data["Age"] < 100)]
+print(clean_data)
+
+
+
+clean_data = clean_data[clean_data["Salary"] < 50000 ]
+print(clean_data)
+
+
+
+# i assign clena_data with the edit of age between the values of 0 and 100 and store it in clean_data
+# i assing clean_data witht the edit of salaryy less than 50000 and store it in clean data 
+
+
+
+
+# analye the data 
+# they methods so you assign them to variable are just print them 
+print(clean_data["Age"].describe())
+
+
+higest_salary = clean_data["Salary"].max()
+print(higest_salary)
+
+
+
+#lowest_salary 
+lowest_salary = clean_data["Salary"].min()
+print(lowest_salary)
+
+
+#youngest_person 
+youngest_age = clean_data["Age"].min()
+print(youngest_age)
+
+
+#oldest_person
+oldest_age = clean_data["Age"].min()
+print(oldest_age)
+
+
+
+#greater than 50 years
+
+greater = clean_data[clean_data["Age"] > 50]
+print(greater)
+
+
+
+
+# sum of salalry 
+sum_salary = clean_data["Age"].sum()
+print(sum_salary)
+
+
+
+#plotting salary 
+
+import matplotlib.pyplot as plt 
+
+
+
+#first column you mention will be on the x axis 
+plt.plot(clean_data["Name"], clean_data["Salary"], color="black", marker="o")
+plt.title("salary of employees")
+plt.xlabel("Names of employee")
+plt.ylabel("Salary")
+
+
+plt.show()
